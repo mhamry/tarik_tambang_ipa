@@ -1,0 +1,460 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+}
+
+/* ==================================================
+   CONTAINER
+================================================== */
+
+.container {
+  width: 100vw;
+  height: 100vh;
+  margin: auto;
+
+  display: grid;
+
+  grid-template-areas: "timA bg timB";
+
+  grid-template-columns: 300px auto 300px;
+
+  grid-template-rows: 1fr;
+
+  display: none;
+}
+
+/* ==================================================
+   TIM A
+================================================== */
+
+.timA {
+  grid-area: timA;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  flex-direction: column;
+
+  padding: 20px;
+
+  gap: 10px;
+}
+
+/* ==================================================
+   TIM B
+================================================== */
+
+.timB {
+  grid-area: timB;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  gap: 10px;
+}
+
+/* ==================================================
+   BAGIAN TENGAH
+================================================== */
+
+.bg {
+  grid-area: bg;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  position: relative;
+}
+
+.line {
+  position: absolute;
+
+  width: 4px;
+  height: 80px;
+
+  background-color: black;
+
+  right: 50%;
+
+  transform: translateX(-50%);
+
+  z-index: -9;
+}
+
+.bg img {
+  width: 90%;
+  height: 50%;
+
+  min-width: 0;
+
+  transition: transform 0.7s ease-out;
+}
+
+/* ==================================================
+   WRAPPER TIM
+================================================== */
+
+.wrapperTimA,
+.wrapperTimB {
+  width: 100%;
+
+  box-shadow: 2px 2px 2px 2px rgba(0, 0, 0, 0.4);
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 15px;
+
+  gap: 12px;
+
+  background-color: beige;
+
+  border-radius: 8px;
+}
+
+/* ==================================================
+   PERTANYAAN
+================================================== */
+
+#pertanyaanA,
+#pertanyaanB {
+  width: 100%;
+
+  font-size: 18px;
+
+  line-height: 1.4;
+
+  text-align: center;
+}
+
+/* ==================================================
+   PILIHAN GANDA
+================================================== */
+
+.pilihan {
+  width: 100%;
+
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 8px;
+}
+
+/* Tombol pilihan */
+
+.pilihan button {
+  width: 100%;
+
+  padding: 10px;
+
+  border: none;
+
+  border-radius: 8px;
+
+  background-color: royalblue;
+
+  color: white;
+
+  font-size: 16px;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s,
+    background-color 0.2s;
+}
+
+/* Efek hover */
+
+.pilihan button:hover {
+  transform: scale(1.03);
+}
+
+/* Ketika pilihan diklik */
+
+.pilihan button:active {
+  transform: scale(0.97);
+}
+
+/* ==================================================
+   BUTTON UMUM
+================================================== */
+
+button {
+  cursor: pointer;
+}
+
+/* ==================================================
+   PEMENANG
+================================================== */
+
+.alert-pemenangA,
+.alert-pemenangB {
+  position: absolute;
+
+  text-align: center;
+
+  top: 35%;
+  left: 50%;
+
+  transform: translate(-50%);
+
+  width: 250px;
+  height: 250px;
+
+  border-radius: 10px;
+
+  border: 1px solid black;
+
+  background-color: white;
+
+  padding: 20px;
+
+  background-image: url(image/piala.gif);
+
+  background-size: cover;
+
+  background-position: center;
+
+  background-repeat: no-repeat;
+
+  display: none;
+
+  z-index: 9999;
+}
+
+.alert-pemenangA h1,
+.alert-pemenangB h1 {
+  margin-bottom: 145px;
+}
+
+.alert-pemenangA a,
+.alert-pemenangB a {
+  text-decoration: none;
+
+  font-weight: bold;
+
+  font-size: 15px;
+
+  padding: 5px 10px;
+
+  background-color: greenyellow;
+
+  cursor: pointer;
+
+  border-radius: 7px;
+
+  border: 4px solid yellow;
+}
+
+/* ==================================================
+   START GAME
+================================================== */
+
+.startGame {
+  position: absolute;
+
+  text-align: center;
+
+  top: 28%;
+  left: 50%;
+
+  transform: translate(-50%);
+
+  width: 400px;
+  height: 400px;
+
+  border-radius: 10px;
+
+  border: 1px solid black;
+
+  background-color: bisque;
+
+  padding: 20px;
+
+  overflow: hidden;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  flex-direction: column;
+}
+
+.startGame h3 {
+  margin-bottom: 5px;
+}
+
+.startGame img {
+  width: 150px;
+  height: 150px;
+
+  border-radius: 50%;
+
+  margin-bottom: 5px;
+}
+
+.start {
+  width: 100%;
+
+  padding: 10px;
+
+  background-color: greenyellow;
+
+  border-radius: 10px;
+
+  font-size: 20px;
+
+  border: none;
+}
+
+/* ==================================================
+   COUNTDOWN
+================================================== */
+
+.countdown {
+  width: 100vw;
+  height: 100vh;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  font-size: 150px;
+
+  color: white;
+
+  background-color: black;
+
+  overflow: hidden;
+
+  display: none;
+}
+
+/* ==================================================
+   MOBILE
+================================================== */
+
+@media (max-width: 578px) {
+  .container {
+    grid-template-areas:
+      "bg bg"
+      "timA timB";
+
+    grid-template-columns: 1fr 1fr;
+
+    grid-template-rows: 1fr 1.5fr;
+  }
+
+  .bg {
+    grid-area: bg;
+
+    min-height: 0;
+
+    overflow: hidden;
+  }
+
+  .timA {
+    grid-area: timA;
+
+    font-size: 16px;
+
+    padding: 8px;
+  }
+
+  .timB {
+    grid-area: timB;
+
+    font-size: 16px;
+
+    padding: 8px;
+  }
+
+  .bg img {
+    width: 80%;
+
+    height: 100%;
+  }
+
+  .line {
+    width: 2px;
+    transform: translateX(-49%);
+
+    height: 50px;
+  }
+
+  .timA h2,
+  .timB h2 {
+    font-size: 20px;
+  }
+
+  .wrapperTimA,
+  .wrapperTimB {
+    padding: 8px;
+
+    gap: 8px;
+  }
+
+  #pertanyaanA,
+  #pertanyaanB {
+    font-size: 14px;
+
+    line-height: 1.3;
+  }
+
+  /* PILIHAN DI HP */
+
+  .pilihan {
+    grid-template-columns: 1fr;
+
+    gap: 5px;
+  }
+
+  .pilihan button {
+    font-size: 13px;
+
+    padding: 7px;
+  }
+
+  .countdown {
+    font-size: 70px;
+  }
+
+  .startGame {
+    width: 250px;
+
+    height: 350px;
+  }
+
+  .startGame img {
+    width: 80px;
+
+    height: 80px;
+  }
+
+  .alert-pemenangA,
+  .alert-pemenangB {
+    z-index: 999;
+  }
+}

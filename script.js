@@ -262,32 +262,24 @@ let indexB = 0;
 function tampilkanSoalA() {
   if (indexA >= pertanyaanA.length) {
     document.getElementById("pertanyaanA").textContent = "Pertanyaan Tim A habis!";
-
     document.getElementById("pilihanA").innerHTML = "";
-
     return;
   }
 
   const soal = pertanyaanA[indexA];
-
   document.getElementById("pertanyaanA").textContent = soal.t;
-
   buatPilihan("pilihanA", soal, "A");
 }
 
 function tampilkanSoalB() {
   if (indexB >= pertanyaanB.length) {
     document.getElementById("pertanyaanB").textContent = "Pertanyaan Tim B habis!";
-
     document.getElementById("pilihanB").innerHTML = "";
-
     return;
   }
 
   const soal = pertanyaanB[indexB];
-
   document.getElementById("pertanyaanB").textContent = soal.t;
-
   buatPilihan("pilihanB", soal, "B");
 }
 
@@ -332,7 +324,6 @@ function pilihJawaban(jawaban, jawabanBenar, tim) {
   // diklik berkali-kali
 
   const semuaTombol = document.querySelectorAll(".pilihan button");
-
   semuaTombol.forEach((button) => {
     button.disabled = true;
   });
@@ -343,7 +334,6 @@ function pilihJawaban(jawaban, jawabanBenar, tim) {
 
   if (jawaban.toLowerCase().trim() === jawabanBenar.toLowerCase().trim()) {
     soundBenar.currentTime = 0;
-
     soundBenar.play();
 
     // Tim A bergerak ke kiri

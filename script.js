@@ -289,7 +289,6 @@ function tampilkanSoalB() {
 
 function buatPilihan(id, soal, tim) {
   const containerPilihan = document.getElementById(id);
-
   containerPilihan.innerHTML = "";
 
   // Salin pilihan agar array asli tidak berubah
@@ -302,9 +301,7 @@ function buatPilihan(id, soal, tim) {
 
   pilihan.forEach((jawaban, index) => {
     const button = document.createElement("button");
-
     const huruf = String.fromCharCode(65 + index);
-
     button.textContent = `${huruf}. ${jawaban}`;
 
     button.addEventListener("click", () => {
@@ -323,10 +320,10 @@ function pilihJawaban(jawaban, jawabanBenar, tim) {
   // Matikan semua tombol agar tidak bisa
   // diklik berkali-kali
 
-  const semuaTombol = document.querySelectorAll(".pilihan button");
-  semuaTombol.forEach((button) => {
-    button.disabled = true;
-  });
+  // const semuaTombol = document.querySelectorAll(".pilihan button");
+  // semuaTombol.forEach((button) => {
+  //   button.disabled = true;
+  // });
 
   // ==================================================
   // JAWABAN BENAR
@@ -387,9 +384,7 @@ function pilihJawaban(jawaban, jawabanBenar, tim) {
 
 function cekPemenang() {
   const alertPemenangA = document.querySelector(".alert-pemenangA");
-
   const alertPemenangB = document.querySelector(".alert-pemenangB");
-
   const bg = document.querySelector(".bg");
 
   // ==================================================
@@ -398,15 +393,11 @@ function cekPemenang() {
 
   if (posisi <= -14) {
     soundMenang.currentTime = 0;
-
     soundMenang.play();
-
     alertPemenangA.style.display = "block";
-
     bg.style.opacity = "0.1";
 
     // Nonaktifkan semua pilihan
-
     document.querySelectorAll(".pilihan button").forEach((button) => {
       button.disabled = true;
     });
@@ -418,15 +409,11 @@ function cekPemenang() {
 
   if (posisi >= 14) {
     soundMenang.currentTime = 0;
-
     soundMenang.play();
-
     alertPemenangB.style.display = "block";
-
     bg.style.opacity = "0.1";
 
     // Nonaktifkan semua pilihan
-
     document.querySelectorAll(".pilihan button").forEach((button) => {
       button.disabled = true;
     });
@@ -438,5 +425,4 @@ function cekPemenang() {
 // ==================================================
 
 tampilkanSoalA();
-
 tampilkanSoalB();
